@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Farmer Market Linkage Portal</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, lightgreen, darkgreen);
+}
+
+header {
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+nav {
+    background-color: pink;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+    font-size: 18px;
+}
+
+nav a:hover {
+    background-color: orange;
+    color: black;
+    border-radius: 5px;
+}
+
+.welcome {
+    text-align: center;
+    padding: 40px;
+}
+
+.welcome h2 {
+    color: darkblue;
+    font-size: 28px;
+}
+
+/* ---- registration forms ---- */
+.container {
+    background-color: white;
+    width: 400px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0px 5px 15px gray;
+}
+
+.container h2 {
+    color: darkblue;
+    text-align: center;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid gray;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.gender input {
+    width: auto;
+}
+
+button {
+    background-color: darkblue;
+    color: white;
+    padding: 12px;
+    margin-top: 20px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: green;
+}
+
+/* ---- market price table ---- */
+.market-section {
+    padding: 40px;
+    text-align: center;
+}
+
+.market-section h2 {
+    color: darkblue;
+    font-size: 28px;
+}
+
+table {
+    margin: 20px auto;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px gray;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px 18px;
+    text-align: center;
+}
+
+th {
+    background-color: navy;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: lightyellow;
+}
+
+/* ---- buyer connect cards ---- */
+.connect {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 40px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: white;
+    width: 230px;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px gray;
+    transition: transform 0.5s;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    background-color: lightyellow;
+}
+
+.card h3 {
+    color: purple;
+}
+
+footer {
+    background-color: navy;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 22px;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .connect {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav a {
+        display: inline-block;
+        padding: 8px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Farmer Market Linkage Portal</h1>
+    <p>Strengthening Market Linkages and Price Discovery for Farmers</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#register">Farmer Register</a>
+    <a href="#buyer-register">Buyer Register</a>
+    <a href="#prices">Market Prices</a>
+    <a href="#connect">Connect to Buyer</a>
+</nav>
+
+<section class="welcome" id="home">
+    <h2>Welcome, Farmer!</h2>
+    <p>Register your crop, compare prices across markets and connect directly with buyers.</p>
+</section>
+
+<section class="container" id="register">
+    <h2>Farmer Registration</h2>
+    <form action="#" method="post">
+      <label for="fname">Farmer Name:</label>
+        <input type="text" id="fname" name="fname" placeholder="Enter Farmer name" required>
+
+        <label for="cname">Crop Name:</label>
+        <input type="text" id="cname" name="cname" placeholder="Enter crop name" required>
+
+        <label for="quantity">Quantity (kg):</label>
+        <input type="number" id="quantity" name="quantity" min="1" placeholder="Enter quantity" required>
+
+        <label for="quality">Quality:</label>
+        <select id="quality" name="quality">
+            <option>Select Quality</option>
+            <option>Grade A</option>
+            <option>Grade B</option>
+            <option>Grade C</option>
+        </select>
+
+        <label for="location">Location:</label>
+        <input type="text" id="location" name="location" placeholder="Enter your location" required>
+
+        <label for="price">Price Expectation (per kg):</label>
+        <input type="number" id="price" name="price" min="1" placeholder="Enter expected price">
+
+        <label for="hdate">Harvested Date:</label>
+        <input type="date" id="hdate" name="hdate">
+
+        <label for="contact">Contact Details:</label>
+        <input type="text" id="contact" name="contact" placeholder="Enter phone number">
+
+        <label>Gender:</label>
+        <div class="gender">
+            <input type="radio" name="gender" value="male"> Male
+            <input type="radio" name="gender" value="female"> Female
+        </div>
+
+        <label for="notes">Additional Notes:</label>
+        <textarea id="notes" name="notes" rows="3" placeholder="Any additional information"></textarea>
+
+        <button type="submit">Register Now</button>
+        <button type="reset">Reset</button>
+    </form>
+</section>
+
+<section class="container" id="buyer-register">
+    <h2>Buyer Registration</h2>
+    <form action="#" method="post">
+        <label for="bname">Buyer Name:</label>
+        <input type="text" id="bname" name="bname" placeholder="Enter your name" required>
+
+        <label for="company">Company / Shop Name:</label>
+        <input type="text" id="company" name="company" placeholder="Enter company or shop name">
+
+        <label for="bcrop">Crop Required:</label>
+        <input type="text" id="bcrop" name="bcrop" placeholder="Enter crop you want to buy" required>
+
+        <label for="bquantity">Quantity Required (kg):</label>
+        <input type="number" id="bquantity" name="bquantity" min="1" placeholder="Enter required quantity" required>
+
+        <label for="bprice">Price Offered (per kg):</label>
+        <input type="number" id="bprice" name="bprice" min="1" placeholder="Enter price you are offering">
+
+        <label for="blocation">Location:</label>
+        <input type="text" id="blocation" name="blocation" placeholder="Enter your location" required>
+
+        <label for="bcontact">Contact Details:</label>
+        <input type="text" id="bcontact" name="bcontact" placeholder="Enter phone number" required>
+
+        <label for="bnotes">Additional Notes:</label>
+        <textarea id="bnotes" name="bnotes" rows="3" placeholder="Any additional information"></textarea>
+
+        <button type="submit">Register Now</button>
+        <button type="reset">Reset</button>
+    </form>
+</section>
+
+<section class="market-section" id="prices">
+    <h2>Market Price Comparison</h2>
+    <table border="1" cellspacing="0" cellpadding="10">
+        <tr>
+            <th colspan="5">Price Discovery Across Markets</th>
+        </tr>
+        <tr>
+            <th>Market Name</th>
+            <th>Location</th>
+            <th>Contact Details</th>
+            <th>Price (per kg)</th>
+            <th>Revenue</th>
+        </tr>
+        <tr>
+            <td>Coimbatore Mandi</td>
+            <td>Coimbatore</td>
+            <td>9876543210</td>
+            <td>Rs. 28</td>
+            <td rowspan="1">Rs. 28,000</td>
+        </tr>
+        <tr>
+            <td>Chennai Market</td>
+            <td>Chennai</td>
+            <td>9123456789</td>
+            <td>Rs. 25</td>
+            <td>Rs. 25,000</td>
+        </tr>
+        <tr>
+            <td>Madurai Market</td>
+            <td>Madurai</td>
+            <td>9988776655</td>
+            <td>Rs. 22</td>
+            <td>Rs. 22,000</td>
+        </tr>
+        <tr>
+            <td>Salem Market</td>
+            <td>Salem</td>
+            <td>9090909090</td>
+            <td>Rs. 20</td>
+            <td>Rs. 20,000</td>
+        </tr>
+    </table>
+    <p>Markets are ranked from highest revenue (Coimbatore Mandi) to lowest revenue (Salem Market).</p>
+</section>
+
+<section class="connect" id="connect">
+    <div class="card">
+        <h3>Select Market</h3>
+        <p>Choose the highest revenue market from the comparison table above.</p>
+    </div>
+    <div class="card">
+        <h3>Connect with Buyer</h3>
+        <p>Get in touch with the buyer using the shared contact details.</p>
+    </div>
+    <div class="card">
+        <h3>Payment &amp; Delivery</h3>
+        <p>Complete payment, track delivery and store transaction details.</p>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Farmer Market Linkage Portal | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
